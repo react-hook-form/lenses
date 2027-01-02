@@ -31,12 +31,16 @@ export function useFieldArray<
   const original = useFieldArrayOriginal(props);
 
   const fields = useMemo(() => {
-    if (!props.getTransformer) {
+    const { getTransformer, keyName = 'id' as TKeyName } = props;
+    if (!getTransformer) {
       return original.fields;
     }
 
-    return original.fields.map(props.getTransformer);
-  }, [original.fields, props.getTransformer]);
+    return original.fields.map((field) => ({
+      ...getTransformer(field),
+      [keyName]: field[keyName],
+    }));
+  }, [original.fields, props.getTransformer, props.keyName]);
 
   const move = useCallback(original.move, [original.move]);
 

@@ -125,6 +125,8 @@ export interface ArrayLens<T extends any[]> {
   /**
    * This method returns `name` and `control` properties from react-hook-form.
    * The returned object must be passed to `useFieldArray` hook from `@hookform/lenses`.
+   * If using a custom `keyName`, use the matching type parameter (e.g. `lens.interop<'rowKey'>()`).
+   * Choose a key that does not collide with source or reflected field names.
    *
    * @example
    * ```tsx
@@ -148,5 +150,10 @@ export interface ArrayLens<T extends any[]> {
   interop(): LensInteropTransformerBinding<
     HookFormControlShim<T>,
     ShimKeyName extends FieldArrayPath<HookFormControlShim<T>> ? ShimKeyName : never
+  >;
+  interop<TKeyName extends string>(): LensInteropTransformerBinding<
+    HookFormControlShim<T>,
+    ShimKeyName extends FieldArrayPath<HookFormControlShim<T>> ? ShimKeyName : never,
+    TKeyName
   >;
 }
